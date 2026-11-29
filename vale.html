@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BYD Smart Drive · Vale modu</title><meta name="theme-color" content="#0E1A30">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Smart Drive"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+:root{--bg:#0E1A30;--card:#15264A;--border:#223A66;--tile:#11203E;--btn:#1B3260;--text:#F2F6FC;--sub:#A8B9D6;--muted:#7A8DB0;--accent:#2E86F5;--ok:#3BD18A;--warn:#FFB547}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px;font-weight:650;letter-spacing:-.01em}h2{font-size:18px;margin:0 0 10px;font-weight:600}
+.by{color:var(--sub);margin:0 0 18px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin:0 0 14px}
+.hint{color:var(--sub);font-size:14px;margin:6px 0 0}.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px 16px;font:600 17px system-ui,sans-serif;background:var(--btn);color:var(--text);text-decoration:none;cursor:pointer;margin-top:12px}
+.btn.primary{background:var(--accent);color:#fff}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border)}
+.row:first-of-type{border-top:0}.row label{flex:1;font-size:15px}.val{min-width:52px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent)}input[type=text]{width:100%;background:var(--tile);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font:600 20px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.seg{display:flex;background:var(--tile);border-radius:10px;padding:3px}.seg button{border:0;background:none;color:var(--sub);padding:6px 12px;border-radius:8px;font-weight:600}
+.seg button.on{background:var(--accent);color:#fff}.sw{appearance:none;width:46px;height:28px;border-radius:14px;background:var(--btn);position:relative;flex:none;cursor:pointer}
+.sw:checked{background:var(--ok)}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}.sw:checked::after{left:21px}
+.slider{padding:10px 0;border-top:1px solid var(--border)}.slider .top{display:flex;justify-content:space-between;gap:10px}
+.msg{margin-top:12px;font-weight:600}.ok{color:var(--ok)}.err{color:var(--warn)}.lang{float:right}.small{font-size:13px;color:var(--muted)}
+a{color:var(--accent)}
+.nav{position:sticky;top:0;z-index:9;background:rgba(14,26,48,.96);border-bottom:1px solid var(--border);padding:env(safe-area-inset-top) 0 0}.nav div{max-width:720px;margin:0 auto;display:flex;gap:5px;padding:8px 8px;flex-wrap:wrap;justify-content:center}.nav a,.nav button{flex:none;border:0;border-radius:10px;padding:7px 9px;background:var(--btn);color:var(--text);font:600 14px system-ui,sans-serif;text-decoration:none;cursor:pointer}.nav a.on{background:var(--accent);color:#fff}
+</style></head>
+<body><nav class="nav"><div><button type="button" onclick="if(history.length>1)history.back();else location.href='index.html'" data-tr="‹ Geri" data-en="‹ Back">‹ Geri</button><a href="index.html" data-tr="⌂ Ana" data-en="⌂ Home">⌂ Ana</a><a href="ekran.html" data-tr="Ekran" data-en="Screen">Ekran</a><a href="durum.html" data-tr="Durum" data-en="Status">Durum</a><a href="gonder.html" data-tr="Gönder" data-en="Send">Gönder</a><a href="yedek.html" data-tr="Yedek" data-en="Backup">Yedek</a><a href="vale.html" data-tr="Vale" data-en="Valet">Vale</a><a href="ayarlar.html" data-tr="Ayarlar" data-en="Settings">Ayarlar</a></div></nav><script>(function(){var p=location.pathname.split("/").pop()||"index.html";document.querySelectorAll(".nav a").forEach(function(a){if(a.getAttribute("href")==p)a.className="on"})})()</script><main>
+<div class="seg lang"><button data-l="tr" class="on">TR</button><button data-l="en">EN</button></div>
+<h1 data-tr="🅿 Vale modu" data-en="🅿 Valet mode">🅿 Vale modu</h1><p class="by"><a href="index.html">BYD Smart Drive</a> · by Fatih Kurnaz</p>
+<div class="card"><h2 data-tr="Aracın kodu" data-en="Car code">Aracın kodu</h2>
+<input type="text" id="code" placeholder="K7Q2-M9XD" maxlength="9" autocomplete="off">
+<p class="hint" data-tr="Araçta Menü > Vale Modu'ndaki QR ile açarsanız kod kendiliğinden yazılır." data-en="Opening it with the QR code in Menu > Valet Mode fills in the code.">…</p></div>
+<div class="card"><h2 data-tr="Son durum" data-en="Latest status">Son durum</h2><div id="ev" class="hint" style="white-space:pre-line">…</div>
+<button class="btn" id="st" data-tr="Durumu ve konumu iste" data-en="Ask for status and location">Durumu ve konumu iste</button>
+<button class="btn primary" id="allow" data-tr="👍 İzin ver (arayın ekranı kalksın)" data-en="👍 Allow (remove the call screen)">👍 İzin ver</button>
+<button class="btn" id="off" data-tr="✅ Vale modunu kapat" data-en="✅ Turn valet mode off">✅ Vale modunu kapat</button>
+<div class="msg" id="msg"></div></div>
+<div class="card"><h2 data-tr="Vale modunu aç" data-en="Turn valet mode on">Vale modunu aç</h2>
+<div class="row"><label data-tr="Eco modu (Sport'a alınırsa Eco'ya döner)" data-en="Eco mode (returns to Eco if Sport is selected)">Eco</label><input type="checkbox" class="sw" id="eco" checked></div>
+<div class="row"><label data-tr="P'de &quot;araç sahibini arayın&quot; ekranı" data-en="&quot;Call the owner&quot; screen in P">Arayın ekranı</label><input type="checkbox" class="sw" id="scr" checked></div>
+<div class="row"><label data-tr="Hız uyarısı (km/s, 0 = kapalı)" data-en="Speed warning (km/h, 0 = off)">Hız uyarısı</label><input type="number" id="spd" value="90" min="0" max="180" step="10" style="width:90px;font:600 18px system-ui;background:var(--tile);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px"></div>
+<h2 data-tr="Ekranda görünecek ad ve telefon" data-en="Name and phone shown on screen">Ad ve telefon</h2>
+<input type="text" id="nm" placeholder="Fatih" autocomplete="off" style="text-transform:none;letter-spacing:0;font:500 17px system-ui,sans-serif;margin-bottom:8px">
+<input type="text" id="ph" placeholder="05xx xxx xx xx" inputmode="tel" autocomplete="off" style="text-transform:none;letter-spacing:0;font:500 17px system-ui,sans-serif">
+<h2 data-tr="4 haneli PIN (araçta kapatmak için)" data-en="4-digit PIN (to turn off in the car)">PIN</h2>
+<input type="text" id="pin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+<button class="btn primary" id="on" data-tr="🅿 Vale modunu aç" data-en="🅿 Turn valet mode on">🅿 Vale modunu aç</button>
+<div class="msg" id="msg2"></div></div>
+<div class="card"><h2 data-tr="🔔 Anında bildirim" data-en="🔔 Instant notifications">🔔 Anında bildirim</h2>
+<p class="hint" data-tr="Telefona ntfy uygulamasını kurun (Android: Play Store, iPhone: App Store) ve bu kanala abone olun. İzin isteği, izinsiz hareket, hız aşımı (konumla), vale açıldı/kapandı ve rapor buraya düşer." data-en="Install the ntfy app (Android: Play Store, iPhone: App Store) and subscribe to this channel. Permission requests, moving without permission, speeding (with location), valet on/off and the report arrive here.">…</p>
+<p style="font:600 15px ui-monospace,monospace;word-break:break-all" id="topic">…</p>
+<a class="btn" id="sub" href="#" data-tr="ntfy uygulamasında abone ol" data-en="Subscribe in the ntfy app">ntfy uygulamasında abone ol</a></div>
+<p class="small" data-tr="Smart Drive aracın vitesini, hareketini ya da hızını engelleyemez: uyarır, kaydeder ve size haber verir. Aracın kodunu kimseyle paylaşmayın; kodu bilen vale modunu kapatabilir. Araç kapalıyken gönderilen komut 10 dakika içinde araç açılırsa uygulanır." data-en="Smart Drive can't block the gear, movement or speed: it warns, records and tells you. Don't share the car code; anyone with it can turn valet mode off. A command sent while the car is off is applied if the car turns on within 10 minutes.">…</p>
+</main><script>
+const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let L=S.get('lang')||'tr';const t=(tr,en)=>L=='en'?en:tr;
+function lang(){document.querySelectorAll('[data-'+L+']').forEach(e=>e.textContent=e.dataset[L]);document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==L))}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;S.set('lang',L);lang();poll()});
+const $=id=>document.getElementById(id);
+const code=$('code');code.value=S.get('code')||'';{const k=new URLSearchParams(location.search).get('kod');if(k){code.value=k;S.set('code',k)}}
+function norm(s){s=(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(s.length!=8||/[^ABCDEFGHJKLMNPQRSTUVWXYZ23456789]/.test(s))return null;return s}
+$('nm').value=S.get('vale_nm')||'';$('ph').value=S.get('vale_ph')||'';
+function topics(){const c=norm(code.value);if(!c)return null;return {cmd:'bydsmartdrive-vale-'+c.toLowerCase(),note:'bydsmartdrive-vale-'+c.toLowerCase()+'-bildirim'}}
+function showTopic(){const tp=topics();$('topic').textContent=tp?tp.note:t('Önce aracın kodunu yazın.','Enter the car code first.');$('sub').href=tp?'ntfy://ntfy.sh/'+tp.note:'#'}
+code.oninput=()=>{const c=norm(code.value);if(c)S.set('code',c.slice(0,4)+'-'+c.slice(4));showTopic();poll()};
+async function send(o,m){const tp=topics();if(!tp){m.className='msg err';m.textContent=t('Aracın kodunu kontrol edin (8 hane).','Check the car code (8 characters).');return false}
+ m.className='msg';m.textContent=t('Gönderiliyor…','Sending…');
+ try{const r=await fetch('https://ntfy.sh/'+tp.cmd,{method:'POST',body:JSON.stringify(o)});if(!r.ok)throw new Error(r.status);
+  m.className='msg ok';m.textContent=t('Gönderildi. Araç açık ve internete bağlıysa birkaç saniye içinde uygulanır; cevabı Son durum kutusunda görürsünüz.','Sent. If the car is on and online it applies within seconds; the answer shows in Latest status.');setTimeout(poll,6000);return true}
+ catch(e){m.className='msg err';m.textContent=t('Gönderilemedi, internet bağlantısını kontrol edin.','Could not send, check your internet connection.');return false}}
+$('st').onclick=()=>send({c:'status'},$('msg'));
+$('allow').onclick=()=>send({c:'allow'},$('msg'));
+$('off').onclick=()=>{if(confirm(t('Vale modu kapatılsın mı?','Turn valet mode off?')))send({c:'off'},$('msg'))};
+$('on').onclick=()=>{const m=$('msg2');const pin=($('pin').value||'').trim();if(!/^[0-9]{4}$/.test(pin)){m.className='msg err';m.textContent=t('4 haneli bir PIN yazın.','Enter a 4-digit PIN.');return}
+ S.set('vale_nm',$('nm').value.trim());S.set('vale_ph',$('ph').value.trim());
+ send({c:'on',pin:pin,eco:$('eco').checked?1:0,screen:$('scr').checked?1:0,speed:Math.max(0,Math.min(180,parseInt($('spd').value||'0',10)||0)),name:$('nm').value.trim(),phone:$('ph').value.trim()},m)};
+async function poll(){const tp=topics();const ev=$('ev');if(!tp){ev.textContent=t('Aracın kodunu yazın.','Enter the car code.');return}
+ try{const r=await fetch('https://ntfy.sh/'+tp.note+'/json?poll=1&since=24h');const tx=await r.text();
+  const a=tx.split('\n').filter(x=>x.trim()).map(x=>{try{return JSON.parse(x)}catch(e){return null}}).filter(x=>x&&x.event=='message');
+  if(!a.length){ev.textContent=t('Son 24 saatte araçtan bildirim yok.','No notifications from the car in the last 24 hours.');return}
+  ev.textContent=a.slice(-6).reverse().map(x=>new Date(x.time*1000).toLocaleString(L=='en'?'en-GB':'tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+(x.title?x.title+' · ':'')+(x.message||'')).join('\n\n')}
+ catch(e){ev.textContent=t('Okunamadı, internet bağlantısını kontrol edin.','Could not read, check your internet connection.')}}
+lang();showTopic();poll();setInterval(poll,15000);
+</script></body></html>
