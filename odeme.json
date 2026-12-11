@@ -3,5 +3,6 @@
  "name": "Fatih Kurnaz",
  "iban": "TR58 0015 7000 0000 0070 2186 35",
  "price": 1200,
- "amount": "1200 TL / yıl"
+ "amount": "1200 TL / yıl",
+ "ping": "https://script.google.com/macros/s/AKfycbwDskZPFncCXCPKflPuC2hrZQW0CtpeQhEob8Ym74btIiraVwPAIamr7MU4W4W3_3Fo/exec"
 }
